@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vocabulary Quiz (Chapter 1-8)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="background-decor">
+    <div class="circle circle-1"></div>
+    <div class="circle circle-2"></div>
+  </div>
+
+  <div class="quiz-container">
+    <header class="quiz-header">
+      <div class="header-main">
+        <h1>Vocabulary Quiz</h1>
+        <p class="subtitle">Chapter 1 - 8</p>
+      </div>
+      <div class="stats-container">
+        <div class="stat-box">
+          <span class="stat-label">Soal Ke</span>
+          <span class="stat-value" id="question-count">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Skor</span>
+          <span class="stat-value" id="score-value">0</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="quiz-card" id="quiz-card">
+      <div class="question-info">
+        <span class="chapter-badge" id="chapter-badge">Chapter 1</span>
+        <span class="category-badge" id="category-badge">Verb (V1)</span>
+      </div>
+
+      <div class="question-body">
+        <p class="question-label">Terjemahkan ke Bahasa Inggris:</p>
+        <h2 class="question-text" id="question-text">Menyikat</h2>
+      </div>
+
+      <div class="quiz-interaction">
+        <form id="quiz-form" autocomplete="off" onsubmit="event.preventDefault();">
+          <div class="input-wrapper">
+            <input 
+              type="text" 
+              id="answer-input" 
+              placeholder="Ketik jawaban di sini..." 
+              required
+              autofocus
+            >
+            <button type="submit" id="submit-btn" class="btn btn-primary">
+              Periksa
+            </button>
+          </div>
+        </form>
+
+        <div class="feedback-area" id="feedback-area">
+          <!-- Dinamis diisi lewat JS: pesan error/sukses & info kesempatan -->
+          <div class="hearts-container" id="hearts-container">
+            <span class="heart active">❤️</span>
+            <span class="heart active">❤️</span>
+            <span class="heart active">❤️</span>
+          </div>
+          <p class="feedback-text" id="feedback-text"></p>
+        </div>
+      </div>
+
+      <footer class="quiz-footer">
+        <button id="next-btn" class="btn btn-success hidden">
+          Soal Berikutnya ➔
+        </button>
+      </footer>
+    </main>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
